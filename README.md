@@ -1,5 +1,5 @@
-Name: <YOUR FULL NAME>
-Email: <YOUR EMAIL>
+Name: Mihika Deepak Pandit
+Email: mihikapandit10@gmail.com
 Video: <YOUR UNLISTED YOUTUBE/DRIVE LINK>
 Run: python check.py <path-to-data-pack-folder>
 
