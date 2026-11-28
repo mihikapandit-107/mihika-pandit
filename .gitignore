@@ -1,0 +1,8 @@
+# the data pack must never be committed
+data/
+gps/
+stations.csv
+maintenance_log.md
+ridgeline_data_pack*/
+*.zip
+__pycache__/

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline network: data health report</title>
+<style>
+@page { size: A4; margin: 0 }
+:root { --ink:#1b1a17; --paper:#fffdf8; --red:#b3262e; --amber:#d08a12; --green:#3f6b4d; --grey:#6f6a60; --line:#d9d3c5 }
+@media (prefers-color-scheme: dark) and (screen) { :root { --paper:#17160f; --ink:#efe9da; --grey:#a39d8f; --line:#3a372d } }
+* { box-sizing:border-box }
+html { background:#e9e4d6 }
+body { margin:0; color:var(--ink); font:9.6pt/1.38 "Helvetica Neue", Arial, system-ui, sans-serif }
+.page { width:210mm; height:297mm; margin:8mm auto; padding:13mm 14mm 10mm; background:var(--paper); position:relative; overflow:hidden; page-break-after:always; box-shadow:0 1px 8px rgba(0,0,0,.15) }
+@media print { html { background:none } .page { margin:0; box-shadow:none } body { -webkit-print-color-adjust:exact; print-color-adjust:exact } }
+h1 { font:700 21pt/1.1 Georgia, "Iowan Old Style", serif; margin:0 0 2mm; letter-spacing:-.01em }
+h2 { font:700 11.5pt/1.2 Georgia, serif; margin:0 0 2mm }
+.kicker { font:600 7.6pt/1 "Helvetica Neue", Arial, sans-serif; text-transform:uppercase; letter-spacing:.12em; color:var(--grey); margin-bottom:2.4mm }
+.sub { color:var(--grey); font-size:8.8pt; margin:0 0 4mm }
+.rule { border:0; border-top:1.6px solid var(--ink); margin:0 0 4mm }
+.two { display:grid; grid-template-columns:1fr 1fr; gap:6mm }
+.ans { border-top:3px solid var(--ink); padding-top:2.4mm }
+.ans.visit { border-top-color:var(--red) }
+.q { font:600 7.8pt/1.2 "Helvetica Neue", Arial, sans-serif; text-transform:uppercase; letter-spacing:.1em; color:var(--grey) }
+.big { font:700 14.5pt/1.15 Georgia, serif; margin:1mm 0 1.6mm }
+p { margin:0 0 1.8mm }
+.n { font-variant-numeric:tabular-nums }
+ol.hour { margin:1.2mm 0 0; padding-left:4.2mm } ol.hour li { margin:0 0 1.1mm; padding-left:.6mm }
+ul.vl { list-style:none; margin:0; padding:0; border-top:1px solid var(--line) }
+li.v { display:grid; grid-template-columns:3mm 7mm 1fr; align-items:start; gap:1.6mm; padding:1mm 0; border-bottom:1px solid var(--line); font-size:8pt; line-height:1.28 }
+li.v .dot { width:2.6mm; height:2.6mm; border-radius:50%; background:var(--green); margin-top:.9mm }
+li.v.fix .dot { background:var(--amber) } li.v.cut .dot { background:var(--amber); border-radius:0; transform:rotate(45deg) scale(.85) }
+li.v.bad .dot { background:var(--red); border-radius:0 }
+li.v .nm { color:var(--grey); font-size:7.4pt }
+.legend { display:flex; flex-wrap:wrap; gap:1mm 5mm; white-space:nowrap; font-size:7.8pt; color:var(--grey); margin:1.6mm 0 0 }
+.legend i { display:inline-block; width:2.4mm; height:2.4mm; margin-right:1.4mm; vertical-align:-.2mm }
+.cap { font-size:8pt; color:var(--grey); margin:.8mm 0 0 }
+figure { margin:0 } svg { width:100%; height:auto; display:block }
+.strip { margin-top:4.5mm; border-top:1.6px solid var(--ink); padding-top:2.4mm }
+.foot { position:absolute; left:14mm; right:14mm; bottom:7mm; display:flex; justify-content:space-between; font-size:7.4pt; color:var(--grey); border-top:1px solid var(--line); padding-top:1.6mm }
+table { width:100%; border-collapse:collapse; font-size:8.3pt; line-height:1.3 }
+th { text-align:left; font:600 7.2pt "Helvetica Neue", Arial, sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--grey); padding:0 2mm 1.4mm 0; border-bottom:1.6px solid var(--ink) }
+td { padding:1.5mm 2mm 1.5mm 0; border-bottom:1px solid var(--line); vertical-align:top }
+td.s { font-weight:700; white-space:nowrap }
+td.a b { white-space:nowrap }
+.tag { display:inline-block; font:700 6.8pt "Helvetica Neue", Arial, sans-serif; text-transform:uppercase; letter-spacing:.06em; padding:.3mm 1.3mm; border:1px solid currentColor; border-radius:1px; white-space:nowrap }
+.t-fix { color:#9a6407 } .t-cut { color:var(--red) } .t-desk { color:var(--green) }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:6mm; margin-top:4.2mm }
+.cols ul { margin:0; padding-left:4mm } .cols li { margin-bottom:1.3mm }
+</style></head><body>
+
+<section class="page">
+  <div class="kicker">Ridgeline Schools Weather Network · data health report</div>
+  <h1>Use all eight stations. Send the technician to S04.</h1>
+  <p class="sub">Six weeks of data, 1 March to 11 April 2025, eight stations. Prepared for Monday’s decision.</p>
+  <hr class="rule">
+
+  <div class="two">
+    <div>
+      <div class="ans">
+        <div class="q">1 · Spring climate summary</div>
+        <div class="big">About <span class="n">98%</span> of the readings are sound. Four fixes, five gaps to leave out.</div>
+        <p>No station has to be dropped. Three need a correction made at a desk (S02, S06, S07); five stretches are left out rather than patched. The one real hole is <b>S04’s temperature</b>: its daytime readings since 14 March should not be used. Detail on page 2.</p>
+      </div>
+      <ul class="vl" style="margin-top:2.4mm"><li class="v ok"><span class="dot"></span><b>S01</b><span class="tx"><span class="nm">Saddle Ridge Hut</span><br>Use as it is. Rain is mostly melting snow, so quote it as precipitation, not rain.</span></li>
+<li class="v fix"><span class="dot"></span><b>S02</b><span class="tx"><span class="nm">North Mesa School</span><br>Use after a fix: pressure reads 6.7 hPa too high from 21 Mar (new board).</span></li>
+<li class="v cut"><span class="dot"></span><b>S03</b><span class="tx"><span class="nm">Valley Library</span><br>Use, but leave out 3½ days of temperature (18–21 Mar) and four error readings.</span></li>
+<li class="v bad"><span class="dot"></span><b>S04</b><span class="tx"><span class="nm">Foothills Community Garden</span><br>Use pressure, wind, humidity, sun. Leave out daytime temperature since 14 Mar and rain 29 Mar–2 Apr.</span></li>
+<li class="v cut"><span class="dot"></span><b>S05</b><span class="tx"><span class="nm">Eastside Rec Centre</span><br>Use, but leave out humidity 7–11 Mar. Correct its latitude on the install sheet.</span></li>
+<li class="v fix"><span class="dot"></span><b>S06</b><span class="tx"><span class="nm">South Hills Fire Station</span><br>Use after a fix: from 24 Mar the clock is 6 hours behind; add 6 h to those rows.</span></li>
+<li class="v fix"><span class="dot"></span><b>S07</b><span class="tx"><span class="nm">Riverbend Farm</span><br>Use after a fix: wind reads 3.6 times too low from 26 Mar; multiply by 3.6.</span></li>
+<li class="v cut"><span class="dot"></span><b>S08</b><span class="tx"><span class="nm">Plains Grange Hall</span><br>Use, but 36 hours (16–18 Mar) are missing; do not average over the hole.</span></li></ul>
+      <div class="legend"><span><i style="background:var(--green);border-radius:50%"></i>use</span><span><i style="background:var(--amber)"></i>use after a fix or minus a gap</span><span><i style="background:var(--red)"></i>real hole</span></div>
+    </div>
+    <div>
+      <div class="ans visit">
+        <div class="q">2 · The technician’s visit</div>
+        <div class="big">S04, Foothills Community Garden. One hour.</div>
+        <p>Its temperature in sunshine has crept warmer than the other stations since the fence post was repainted on 15 March, and it is still getting worse. The data cannot repair that, and later months will be affected if nothing is done.</p>
+        <ol class="hour">
+          <li><b>Look first.</b> Check the white shield for paint, blocked louvres, or sitting right against the fresh post.</li>
+          <li><b>At midday, if sunny:</b> hold a handheld thermometer in the shade beside the shield for 10 minutes and note the logger’s value. More than 1 °C apart confirms it.</li>
+          <li><b>Fix:</b> clean or replace the shield and give it open air, clear of painted surfaces.</li>
+          <li><b>Last:</b> pour a measured cup of water into the rain funnel and check the tips match.</li>
+        </ol>
+      </div>
+      <figure style="margin-top:3mm">
+        <div class="q" style="margin-bottom:1mm">S04 at each afternoon’s peak vs its neighbours</div>
+        <svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S04 afternoon peak temperature compared with neighbours">
+<line x1="30" y1="115.1" x2="324" y2="115.1" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="26" y="118.1" font-size="8.5" fill="#8a857b" text-anchor="end">-2</text>
+<line x1="30" y1="89.3" x2="324" y2="89.3" stroke="#a39d8f" stroke-width="1"/>
+<text x="26" y="92.3" font-size="8.5" fill="#8a857b" text-anchor="end">+0</text>
+<line x1="30" y1="63.6" x2="324" y2="63.6" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="26" y="66.6" font-size="8.5" fill="#8a857b" text-anchor="end">+2</text>
+<line x1="30" y1="37.8" x2="324" y2="37.8" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="26" y="40.8" font-size="8.5" fill="#8a857b" text-anchor="end">+4</text>
+<line x1="30" y1="12.0" x2="324" y2="12.0" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="26" y="15.0" font-size="8.5" fill="#8a857b" text-anchor="end">+6</text>
+<text x="31.0" y="140" font-size="8.5" fill="#8a857b">1 Mar</text>
+<text x="80.0" y="140" font-size="8.5" fill="#8a857b">8 Mar</text>
+<text x="129.0" y="140" font-size="8.5" fill="#8a857b">15 Mar</text>
+<text x="178.0" y="140" font-size="8.5" fill="#8a857b">22 Mar</text>
+<text x="227.0" y="140" font-size="8.5" fill="#8a857b">29 Mar</text>
+<text x="276.0" y="140" font-size="8.5" fill="#8a857b">5 Apr</text>
+<line x1="131.5" y1="12" x2="131.5" y2="128" stroke="#1b1a17" stroke-dasharray="3 2" stroke-width="0.8"/>
+<text x="127.5" y="18" font-size="8.5" fill="#1b1a17" text-anchor="end">fence painted 15 Mar</text>
+<polyline points="33.5,79.5 40.5,96.2 47.5,81.4 54.5,73.7 61.5,89.1 68.5,98.8 75.5,111.0 82.5,90.4 89.5,85.3 96.5,82.7 103.5,91.1 110.5,91.1 117.5,91.1 124.5,82.0 131.5,83.3 138.5,67.9 145.5,74.3 152.5,78.2 159.5,85.9 166.5,69.8 173.5,51.8 180.5,72.4 187.5,71.7 194.5,79.5 201.5,64.6 208.5,65.3 215.5,77.5 222.5,62.7 229.5,69.8 236.5,71.7 243.5,78.2 250.5,63.4 257.5,75.0 264.5,82.0 271.5,64.0 278.5,72.4 285.5,69.8 292.5,53.0 299.5,48.5 306.5,36.3 313.5,36.3 320.5,24.7" fill="none" stroke="#b3262e" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>
+        <figcaption class="cap">Degrees warmer than usual at the daily peak (zero = S04’s first two weeks). By 11 April about <b class="n">+4 °C</b> too warm; its nights stay in line.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="strip">
+    <h2>Where the problems sit in time</h2>
+    <figure><svg viewBox="0 0 690 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of data problems by station">
+<line x1="62.0" y1="22" x2="62.0" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="65.0" y="15" font-size="9" fill="#8a857b">1 Mar</text>
+<line x1="166.7" y1="22" x2="166.7" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="169.7" y="15" font-size="9" fill="#8a857b">8 Mar</text>
+<line x1="271.3" y1="22" x2="271.3" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="274.3" y="15" font-size="9" fill="#8a857b">15 Mar</text>
+<line x1="376.0" y1="22" x2="376.0" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="379.0" y="15" font-size="9" fill="#8a857b">22 Mar</text>
+<line x1="480.7" y1="22" x2="480.7" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="483.7" y="15" font-size="9" fill="#8a857b">29 Mar</text>
+<line x1="585.3" y1="22" x2="585.3" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="588.3" y="15" font-size="9" fill="#8a857b">5 Apr</text>
+<line x1="690.0" y1="22" x2="690.0" y2="238" stroke="#d9d3c5" stroke-width="0.6"/>
+<text x="0" y="41" font-size="11" font-weight="700" fill="#1b1a17">S01</text>
+<line x1="62" y1="39" x2="690" y2="39" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="52" x2="690" y2="52" stroke="#e6e0d2" stroke-width="0.6"/>
+<text x="0" y="67" font-size="11" font-weight="700" fill="#1b1a17">S02</text>
+<line x1="62" y1="65" x2="690" y2="65" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="78" x2="690" y2="78" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="371.8" y="56" width="318.2" height="10" fill="#d08a12" opacity="0.92"/>
+<text x="375.8" y="64" font-size="8.6" fill="#fff" text-anchor="start" font-weight="600">pressure +6.7 hPa → subtract</text>
+<text x="0" y="93" font-size="11" font-weight="700" fill="#1b1a17">S03</text>
+<line x1="62" y1="91" x2="690" y2="91" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="104" x2="690" y2="104" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="129.7" y="80" width="2.4" height="14" fill="#b3262e"/>
+<rect x="227.8" y="80" width="2.4" height="14" fill="#b3262e"/>
+<rect x="319.9" y="82" width="49.9" height="10" fill="#b3262e" opacity="0.92"/>
+<text x="374.9" y="90" font-size="8.6" fill="#1b1a17" text-anchor="start" font-weight="600">temp frozen</text>
+<rect x="553.3" y="80" width="2.4" height="14" fill="#b3262e"/>
+<rect x="635.3" y="80" width="2.4" height="14" fill="#b3262e"/>
+<text x="0" y="119" font-size="11" font-weight="700" fill="#1b1a17">S04</text>
+<line x1="62" y1="117" x2="690" y2="117" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="130" x2="690" y2="130" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="263.9" y="108" width="426.1" height="10" fill="#b3262e" opacity="0.92"/>
+<text x="267.9" y="116" font-size="8.6" fill="#fff" text-anchor="start" font-weight="600">daytime temperature drifts warm</text>
+<rect x="483.6" y="120" width="67.0" height="8" fill="#b3262e" opacity="0.92"/>
+<text x="478.6" y="128" font-size="8.6" fill="#1b1a17" text-anchor="end" font-weight="600">gauge blocked</text>
+<rect x="550.5" y="120" width="2.0" height="8" fill="#b3262e" opacity="0.92"/>
+<text x="0" y="145" font-size="11" font-weight="700" fill="#1b1a17">S05</text>
+<line x1="62" y1="143" x2="690" y2="143" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="156" x2="690" y2="156" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="156.8" y="134" width="54.8" height="10" fill="#b3262e" opacity="0.92"/>
+<text x="216.6" y="142" font-size="8.6" fill="#1b1a17" text-anchor="start" font-weight="600">humidity stuck</text>
+<text x="0" y="171" font-size="11" font-weight="700" fill="#1b1a17">S06</text>
+<line x1="62" y1="169" x2="690" y2="169" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="182" x2="690" y2="182" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="416.0" y="160" width="274.0" height="21" fill="#d08a12" opacity="0.92"/>
+<text x="420.0" y="174" font-size="8.6" fill="#fff" text-anchor="start" font-weight="600">clock 6 h behind → add 6 h</text>
+<text x="0" y="197" font-size="11" font-weight="700" fill="#1b1a17">S07</text>
+<line x1="62" y1="195" x2="690" y2="195" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="208" x2="690" y2="208" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="445.6" y="186" width="244.4" height="10" fill="#d08a12" opacity="0.92"/>
+<text x="449.6" y="194" font-size="8.6" fill="#fff" text-anchor="start" font-weight="600">wind reads ÷3.6 → multiply by 3.6</text>
+<text x="0" y="223" font-size="11" font-weight="700" fill="#1b1a17">S08</text>
+<line x1="62" y1="221" x2="690" y2="221" stroke="#cfc8b8" stroke-width="1"/>
+<line x1="62" y1="234" x2="690" y2="234" stroke="#e6e0d2" stroke-width="0.6"/>
+<rect x="295.0" y="212" width="22.2" height="21" fill="#b3262e" opacity="0.92"/>
+<text x="322.2" y="226" font-size="8.6" fill="#1b1a17" text-anchor="start" font-weight="600">no data 36 h</text>
+</svg>
+    <div class="legend"><span><i style="background:var(--red)"></i>leave out</span><span><i style="background:var(--amber)"></i>correct, then use</span><span>upper lane: all but rain · lower lane: rain · thin ticks: single bad readings</span></div></figure>
+  </div>
+  <div class="foot"><span>Ridgeline data health report</span><span>1 / 2</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">Detail · what happened and what to do</div>
+  <h1>What the data shows, and what it means for the summary</h1>
+  <p class="sub">Each problem was found by comparing a station with the other seven, with its own GPS clock, and with the pressure its height should give. The volunteers’ notebook was read afterwards, to explain the findings, not to find them.</p>
+  <table>
+    <thead><tr><th>Station</th><th>What the data shows</th><th>Probable cause</th><th>For the summary</th></tr></thead>
+    <tbody>
+      <tr><td class="s">S04<br>temperature</td><td>From about 14 Mar the daytime temperature runs warmer than its neighbours, more each day (about 4 °C by 11 Apr). Nights are normal.</td><td>Sun reaching the sensor: shield or siting after the fence repaint. The data cannot say which.</td><td class="a"><span class="tag t-cut">leave out</span> daytime readings from 14 Mar. Nights are usable.<br><b>Visit.</b></td></tr>
+      <tr><td class="s">S04<br>rain</td><td>No rain 29 Mar 04:40 to 2 Apr 16:00 while every neighbour recorded rain, then 33 mm in 30 minutes after the funnel was cleaned.</td><td>Funnel blocked, then released.</td><td class="a"><span class="tag t-cut">leave out</span> the period; the 33 mm is roughly right as a total (neighbours: 28–30 mm), not as timing.</td></tr>
+      <tr><td class="s">S06<br>clock</td><td>After the logger restarted on 24 Mar its clock is exactly 6 hours behind the GPS time, and six hours of data appear twice.</td><td>Reboot reset the clock to local time.</td><td class="a"><span class="tag t-fix">fix</span> add 6 h from 24 Mar 16:10 onward. Set the logger to UTC at the next visit.</td></tr>
+      <tr><td class="s">S02<br>pressure</td><td>Pressure jumps up 6.7 hPa at 21 Mar 17:20 with no matching weather elsewhere.</td><td>Spare pressure board fitted, not calibrated.</td><td class="a"><span class="tag t-fix">fix</span> subtract 6.7 hPa from that time. Calibrate when the kit is available.</td></tr>
+      <tr><td class="s">S07<br>wind</td><td>From 26 Mar 15:40 wind speed is 3.6 times lower than its neighbours.</td><td>New anemometer reports metres per second; the logger expects km/h.</td><td class="a"><span class="tag t-fix">fix</span> multiply by 3.6 from then. Fix the logger setting.</td></tr>
+      <tr><td class="s">S05<br>humidity</td><td>Stuck at 97–104% from 7 Mar 08:10 to 11 Mar 00:00 (values above 100% are impossible) while others sat near 60%.</td><td>Wet or failing humidity sensor. It recovered on its own, so it may come back.</td><td class="a"><span class="tag t-cut">leave out</span> that period.</td></tr>
+      <tr><td class="s">S05<br>position</td><td>Install sheet says latitude 39.57; its GPS says 39.754, 20 km north.</td><td>Typing slip on the install sheet.</td><td class="a"><span class="tag t-desk">desk</span> trust the GPS; correct the sheet.</td></tr>
+      <tr><td class="s">S03<br>temperature</td><td>One reading repeated for 80 hours (18 Mar 06:00 to 21 Mar 14:00), plus four single error values (−40 °C and 85 °C).</td><td>Failing sensor or loose connector. It is the second-worst site.</td><td class="a"><span class="tag t-cut">leave out</span> those readings. Check at the next routine visit.</td></tr>
+      <tr><td class="s">S08<br>all</td><td>No records from 16 Mar 14:00 to 18 Mar 01:30 (36 hours). One day (5 Apr) is repeated at the end of the file.</td><td>Data plan ran out, then topped up. The repeat is the logger or website.</td><td class="a"><span class="tag t-cut">leave out</span> the gap; the repeated day is identical, so count it once.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols">
+    <div>
+      <h2>Looks odd, but is real: keep it</h2>
+      <ul>
+        <li><b>S01 pressure near 710 hPa.</b> The hut is at 2,913 m; that is what the height gives.</li>
+        <li><b>S01 rain counts in freezing weather.</b> Snow melting in the gauge; it follows the storms at the other stations. Quote as precipitation.</li>
+        <li><b>The storm of 29–30 March.</b> 20–30 mm a day at seven stations; S04 missed it only because its funnel was blocked.</li>
+        <li><b>Humidity near 100% on 30–31 Mar</b> at several stations at once. Fog and rain, not faults.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What I am not sure of</h2>
+      <ul>
+        <li><b>Why S04 warms up.</b> The date and growth are clear; the cause is not. The visit settles it.</li>
+        <li><b>S02’s 6.7 hPa.</b> I judged the earlier pressure as the right one by its height; no reference was available.</li>
+        <li><b>S04’s rain total</b> is only trustworthy as a total for 29 Mar–2 Apr.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Ridgeline data health report</span><span>2 / 2</span></div>
+</section>
+</body></html>
