@@ -1,8 +1,7 @@
 Name: Mihika Deepak Pandit
 Email: mihikapandit10@gmail.com
 Video: <YOUR UNLISTED YOUTUBE/DRIVE LINK>
-Run: python check.py "C:\Users\Deepak\Downloads\ridgeline_data_pack (2)"
-
+Run: python check.py "<path-to-data-pack>"
 # Ridgeline network checker
 
 Reads a data pack (`stations.csv`, `data/Sxx.csv`, `gps/Sxx.nmea`) and writes `flags.csv` into the folder you run it from.
