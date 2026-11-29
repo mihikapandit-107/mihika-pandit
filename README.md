@@ -7,7 +7,7 @@ Email: mihikapandit10@gmail.com
 Video: DRIVE LINK: (https://drive.google.com/drive/folders/1EijLVmv6f2-AMjb0u9ElKBGhYfb8piIx?usp=sharing)
 
 
-Run: python check.py "<path-to-data-pack>"
+Run: python check.py Run: "python check.py "PATH_TO_DATA_PACK"
 # Ridgeline network checker
 
 Reads a data pack (`stations.csv`, `data/Sxx.csv`, `gps/Sxx.nmea`) and writes `flags.csv` into the folder you run it from.
