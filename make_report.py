@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Builds report.html (two A4 pages) from the pack and flags.csv.
-
-    python tools/make_report.py <pack_folder> [flags.csv] [report.html]
+make_report.py <pack_folder> [flags.csv] [report.html]
 
 The numbers in the charts and the usable-data percentage come from the data.
 The wording is mine and is specific to this pack; it will not auto-write itself for another pack.
