@@ -10,7 +10,6 @@ Only needs `python >= 3.9`, `pandas`, `numpy` (`pip install -r requirements.txt`
 
 ```
 python check.py ../ridgeline_data_pack      # writes ./flags.csv
-python tools/make_report.py ../ridgeline_data_pack flags.csv report.html   # optional: rebuilds the report
 ```
 
 Result on the pack I was given: 30 flags (11 exclude, 4 correct, 15 keep). `report.html` / `report.pdf` is the two-page report for the coordinator.
